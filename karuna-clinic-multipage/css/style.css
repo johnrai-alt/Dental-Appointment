@@ -1,0 +1,84 @@
+:root {
+  --kc-blue: #206bc4;
+  --kc-text: #102034;
+  --kc-muted: #64748b;
+  --kc-shade: #f5f8ff;
+}
+body {
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Ubuntu,
+    Arial,
+    sans-serif;
+  color: var(--kc-text);
+}
+.navbar-brand img {
+  height: 34px;
+  margin-right: 8px;
+}
+.hero {
+  background:
+    linear-gradient(0deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
+    url("../images/hero.jpg") center/cover no-repeat;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+.hero h1 {
+  font-weight: 700;
+}
+.section-title {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.kc-card {
+  border: 1px solid #e6edf7;
+  border-radius: 12px;
+  box-shadow: 0 8px 26px rgba(16, 32, 52, 0.06);
+}
+.kc-icon {
+  width: 56px;
+  height: 56px;
+}
+footer {
+  background: #0f172a;
+  color: #dbe7ff;
+}
+footer a {
+  color: #dbe7ff;
+  text-decoration: none;
+}
+footer .small {
+  color: #a8b3cf;
+}
+/* Appointment form */
+.was-validated .form-control:invalid,
+.form-control.is-invalid {
+  border-color: #dc3545;
+}
+.was-validated .form-control:valid,
+.form-control.is-valid {
+  border-color: #28a745;
+}
+/* Receipt modal */
+@media print {
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .modal {
+    position: static !important;
+  }
+  .modal-dialog {
+    max-width: 900px;
+  }
+  .modal-content {
+    border: none;
+    box-shadow: none;
+  }
+}

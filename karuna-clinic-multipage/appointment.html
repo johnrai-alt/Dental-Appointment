@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Appointment – Karuna Clinic</title>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+
+</head>
+<body>
+  
+<nav class="navbar navbar-expand-lg bg-white border-bottom fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/logo.png" alt="Karuna Clinic logo"> <span class="fw-bold text-primary ms-1">Karuna Clinic</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class='nav-item'><a class='nav-link' href='index.html'>Home</a></li><li class='nav-item'><a class='nav-link' href='about.html'>About</a></li><li class='nav-item'><a class='nav-link' href='services.html'>Services</a></li><li class='nav-item'><a class='nav-link' href='doctors.html'>Doctors</a></li><li class='nav-item'><a class='nav-link active' href='appointment.html'>Appointment</a></li><li class='nav-item'><a class='nav-link' href='contact.html'>Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <main class="container" style="margin-top:90px;">
+    <h1>Book an Appointment</h1>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <form id="appointmentForm" novalidate class="needs-validation">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="fullName">Full Name</label>
+              <input class="form-control" id="fullName" required placeholder="e.g., John Rai">
+              <div class="invalid-feedback">Full name is required.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-control" id="email" type="email" required placeholder="e.g., john@example.com">
+              <div class="invalid-feedback">Enter a valid email.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="phone">Phone</label>
+              <input class="form-control" id="phone" required placeholder="e.g., +977 98XXXXXXXX">
+              <div class="invalid-feedback">Enter a valid phone number (7–15 digits).</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="doctor">Select Doctor</label>
+              <select class="form-select" id="doctor" required>
+                <option value="">-- Select Doctor --</option>
+                <option>Dr. Anil Sharma</option><option>Dr. Priya Khadka</option><option>Dr. Sagar Bista</option><option>Dr. Nisha Thapa</option>
+              </select>
+              <div class="invalid-feedback">Please select a doctor.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="service">Select Service</label>
+              <select class="form-select" id="service" required>
+                <option value="">-- Select Service --</option>
+                <option>Teeth Cleaning</option><option>Braces</option><option>Root Canal</option><option>Teeth Whitening</option><option>Dental Implants</option><option>Tooth Extraction</option>
+              </select>
+              <div class="invalid-feedback">Please select a service.</div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="date">Date</label>
+              <input class="form-control" type="date" id="date" required>
+              <div class="invalid-feedback">Select a date.</div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="time">Time</label>
+              <input class="form-control" type="time" id="time" required>
+              <div class="invalid-feedback">Select a time.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="message">Message (Optional)</label>
+              <textarea id="message" class="form-control" rows="4" placeholder="Any concerns or notes?"></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary" type="submit">Submit</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-4">
+        <div class="p-3 kc-card">
+          <h5 class="mb-2">Why Choose Us</h5>
+          <ul class="mb-0">
+            <li>Certified specialists</li>
+            <li>Modern equipment</li>
+            <li>Patient-first approach</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Receipt Modal -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Appointment Receipt</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex align-items-center mb-3">
+            <img src="images/logo.png" alt="logo" style="height:42px" class="me-2">
+            <div>
+              <div class="fw-bold">Karuna Clinic</div>
+              <small class="text-muted">Kathmandu, Nepal · support@karunaclinic.com · +977-9800000000</small>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-sm-6"><strong>Receipt No:</strong> <span id="rNo">—</span></div>
+            <div class="col-sm-6"><strong>Issued:</strong> <span id="rIssued">—</span></div>
+            <div class="col-sm-6"><strong>Name:</strong> <span id="rName">—</span></div>
+            <div class="col-sm-6"><strong>Email:</strong> <span id="rEmail">—</span></div>
+            <div class="col-sm-6"><strong>Phone:</strong> <span id="rPhone">—</span></div>
+            <div class="col-sm-6"><strong>Doctor:</strong> <span id="rDoctor">—</span></div>
+            <div class="col-sm-6"><strong>Service:</strong> <span id="rService">—</span></div>
+            <div class="col-sm-6"><strong>Date & Time:</strong> <span id="rDateTime">—</span></div>
+            <div class="col-12"><strong>Message:</strong> <span id="rMessage">—</span></div>
+          </div>
+          <div class="mt-3 small text-muted">* This is a confirmation receipt for your appointment request. Our team may contact you for any changes.</div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary no-print" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-primary no-print" id="btnPrintReceipt">Print / Save as PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+<footer class="mt-5 pt-4 pb-3">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h5 class="fw-bold">Karuna Clinic</h5>
+        <p>Professional Dental Care for All.</p>
+      </div>
+      <div class="col-md-3">
+        <h6>Contact</h6>
+        <p class="mb-1">support@karunaclinic.com</p>
+        <p class="mb-1">+977-9800000000</p>
+        <p class="mb-0">Kathmandu, Nepal</p>
+      </div>
+      <div class="col-md-3">
+        <h6>Follow Us</h6>
+        <a href="#" class="me-2"><img src="assets/icons/globe.svg" class="kc-icon" alt="website"></a>
+        <a href="#" class="me-2"><img src="assets/icons/facebook.svg" class="kc-icon" alt="facebook"></a>
+        <a href="#"><img src="assets/icons/instagram.svg" class="kc-icon" alt="instagram"></a>
+      </div>
+    </div>
+    <div class="small mt-3">© 2026 Karuna Clinic. All Rights Reserved.</div>
+  </div>
+</footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
